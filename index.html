@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6EFE4">
+<title>один из четырнадцати</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6EFE4;
+    --paper:#FFFCF6;
+    --bordeaux:#6E1B2B;
+    --bordeaux-deep:#57121F;
+    --silver:#8E8E93;
+    --line:#DCD5C7;
+    --ink:#2A2020;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    min-height:100svh;
+    overflow-x:hidden;
+  }
+  /* медленные сердечки-снег */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-30% -10%;
+    z-index:0;
+    pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpath d='M12 20.7 3.9 12.6a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z' transform='translate(28,26) scale(0.9)' fill='%236E1B2B' fill-opacity='0.055'/%3E%3Cpath d='M12 20.7 3.9 12.6a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z' transform='translate(104,96) scale(0.55)' fill='%238E8E93' fill-opacity='0.11'/%3E%3C/svg%3E");
+    background-size:160px 160px;
+    animation:drift 70s linear infinite;
+  }
+  @keyframes drift{ from{transform:translate3d(0,-80px,0)} to{transform:translate3d(0,80px,0)} }
+
+  .stage{
+    position:relative;
+    z-index:1;
+    min-height:100svh;
+    max-width:440px;
+    margin:0 auto;
+    padding:calc(22px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom));
+    display:flex;
+    flex-direction:column;
+  }
+  .top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--line);
+  }
+  .daymark{
+    font-size:12px;
+    letter-spacing:.13em;
+    color:var(--silver);
+    font-weight:500;
+  }
+  .daymark b{ color:var(--bordeaux); font-weight:500 }
+  .hearts{ display:flex; gap:6px }
+  .hearts svg{ width:17px; height:17px; display:block }
+  .hearts .h path{ fill:none; stroke:var(--line); stroke-width:1.5 }
+  .hearts .h.on path{ fill:var(--bordeaux); stroke:var(--bordeaux); animation:pop .35s ease-out }
+  @keyframes pop{ 0%{transform:scale(.6)} 60%{transform:scale(1.15)} 100%{transform:scale(1)} }
+
+  .screen{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:34px 0 10px;
+  }
+  .enter{ animation:rise .42s cubic-bezier(.2,.7,.2,1) both }
+  @keyframes rise{ from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+
+  .qtext{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-weight:600;
+    font-size:clamp(27px, 7.4vw, 35px);
+    line-height:1.18;
+    letter-spacing:-.01em;
+    margin:0 0 26px;
+    color:var(--bordeaux-deep);
+  }
+  .opts{ display:grid; gap:10px; margin:0; padding:0 }
+  .opt{
+    appearance:none;
+    width:100%;
+    text-align:left;
+    font:inherit;
+    font-size:16px;
+    color:var(--ink);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:15px 17px;
+    cursor:pointer;
+    transition:border-color .18s ease, background .18s ease, transform .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .opt:active{ transform:scale(.988) }
+  .opt:hover,.opt:focus-visible{ border-color:var(--bordeaux); background:#FFF9F2; outline:none }
+
+  .start{
+    appearance:none;
+    font:inherit;
+    font-size:15px;
+    letter-spacing:.02em;
+    color:var(--paper);
+    background:var(--bordeaux);
+    border:0;
+    border-radius:999px;
+    padding:15px 30px;
+    cursor:pointer;
+    align-self:flex-start;
+    transition:background .18s ease;
+  }
+  .start:hover,.start:focus-visible{ background:var(--bordeaux-deep); outline:none }
+
+  .intro-num{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-weight:500;
+    font-size:clamp(84px, 26vw, 118px);
+    line-height:.9;
+    color:var(--bordeaux);
+    margin:0;
+  }
+  .intro-sub{
+    font-size:13px;
+    letter-spacing:.13em;
+    color:var(--silver);
+    margin:14px 0 30px;
+  }
+
+  .result{
+    background:var(--paper);
+    border:1px solid var(--bordeaux);
+    border-radius:20px;
+    padding:30px 26px 28px;
+    text-align:center;
+  }
+  .result .heart{
+    width:34px;height:34px;margin:0 auto 18px;display:block;
+  }
+  .result .heart path{ fill:var(--bordeaux) }
+  .result .label{
+    font-size:12px;
+    letter-spacing:.15em;
+    color:var(--silver);
+    margin:0 0 12px;
+  }
+  .result .gift{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-weight:600;
+    font-size:clamp(28px, 8vw, 37px);
+    line-height:1.15;
+    color:var(--bordeaux-deep);
+    margin:0 0 14px;
+  }
+  .result .rule{
+    width:44px;height:1px;background:var(--line);margin:0 auto 14px;
+  }
+  .result .line{
+    font-size:15px;
+    color:var(--silver);
+    margin:0;
+  }
+  .note{
+    margin-top:22px;
+    font-size:13px;
+    color:var(--silver);
+    text-align:center;
+    line-height:1.45;
+  }
+  .note b{ color:var(--bordeaux); font-weight:500 }
+
+  @media (prefers-reduced-motion: reduce){
+    body::before{ animation:none }
+    .enter{ animation:none }
+    .hearts .h.on path{ animation:none }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top">
+    <div class="daymark" id="mark"></div>
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+  </div>
+  <section class="screen" id="screen" aria-live="polite"></section>
+</main>
+
+<script>
+(function(){
+  var PAYLOAD = "eyJkYXlzIjpbeyJpZCI6MSwiZ2lmdCI6ItCd0LDQsdC+0YAg0LDQutGB0LXRgdGB0YPQsNGA0L7QsiDQtNC70Y8g0LLQvtC70L7RgSIsImxpbmUiOiLQp9GC0L7QsdGLINCx0YvQu9C+INGH0YLQviDRgtC10YDRj9GC0YwuIiwicSI6W3sidCI6ItChINGH0LXQs9C+INC90LDRh9C40L3QsNC10YLRgdGPINGC0LLQvtGRINGD0YLRgNC+PyIsImEiOlsi0YEg0YLQtdC70LXRhNC+0L3QsCIsItGBINC30LXRgNC60LDQu9CwIiwi0YEgwqvQtdGJ0ZEg0L/Rj9GC0Ywg0LzQuNC90YPRgsK7Il19LHsidCI6ItCn0YLQviDRgyDRgtC10LHRjyDQstC10YfQvdC+INGC0LXRgNGP0LXRgtGB0Y8/IiwiYSI6WyLRgNC10LfQuNC90LrQuCIsItC30LDQutC+0LvQutC4Iiwi0LLRgdGRINGB0YDQsNC30YMiXX0seyJ0Ijoi0JrQsNC6INGB0L7QsdC40YDQsNC10YjRjCDQstC+0LvQvtGB0Ys/IiwiYSI6WyLQv9GD0YfQvtC6Iiwi0YXQstC+0YHRgiIsItC60LDQuiDQv9C+0LvRg9GH0LjRgtGB0Y8iXX1dfSx7ImlkIjoyLCJnaWZ0Ijoi0JzQuNC70LDRjyDQutGA0YPQttC60LAiLCJsaW5lIjoi0JTQsCwg0L7Qv9GP0YLRjC4g0J3QviDRjdGC0LAg4oCUINGBINGB0LXRgNC00YbQtdC8LiIsInEiOlt7InQiOiLQk9C00LUg0YLRiyDQstC10YfQtdGA0L7QvD8iLCJhIjpbItC90LAg0LTQuNCy0LDQvdC1Iiwi0L3QsCDQutGD0YXQvdC1Iiwi0LIg0LLQsNC90L3QtSJdfSx7InQiOiLQp9GC0L4g0LTQvtC70LbQvdC+INCx0YvRgtGMINCz0L7RgNGP0YfQuNC8PyIsImEiOlsi0YfQsNC5Iiwi0LrQsNC60LDQviIsItGA0YPQutC4Il19LHsidCI6ItCn0YLQviDRgtC10LHQtSDQtNCw0YDRj9GCINGH0LDRidC1INCy0YHQtdCz0L4/IiwiYSI6WyLRhtCy0LXRgtGLIiwi0YHQu9Cw0LTQvtGB0YLQuCIsIsKr0L7Qv9GP0YLRjCDQutGA0YPQttC60YPCuyJdfV19LHsiaWQiOjMsImdpZnQiOiLQmtCw0YDRgtC40L3QsCDQv9C+INC90L7QvNC10YDQsNC8IiwibGluZSI6ItCg0LDRgdC60YDQsNGB0Ywg0Lgg0L/QvtCy0LXRgdGMLiIsInEiOlt7InQiOiLQodCy0L7QsdC+0LTQvdGL0Lkg0LLQtdGH0LXRgCDigJQg0Y3RgtC+IiwiYSI6WyLRgdC10YDQuNCw0LsiLCLQutC90LjQs9CwIiwi0YDRg9C60Lgg0YfQtdC8LdGC0L4g0LfQsNC90Y/RgtGLIl19LHsidCI6ItChINGC0LXRgNC/0LXQvdC40LXQvCDRgyDRgtC10LHRjyIsImEiOlsi0L/QvtGA0Y/QtNC+0LoiLCLQutCw0Log0LLRi9C50LTQtdGCIiwi0L3QsCDQvtC00LjQvSDQstC10YfQtdGAIl19LHsidCI6ItCn0YLQviDQv9C+0LLQtdGB0LjRiNGMINC90LAg0YHRgtC10L3Rgz8iLCJhIjpbItGE0L7RgtC+Iiwi0L/QvtGB0YLQtdGAIiwi0YHQtNC10LvQsNGOINGB0LDQvNCwIl19XX0seyJpZCI6NCwiZ2lmdCI6ItCV0LbQtdC00L3QtdCy0L3QuNC6LCDQutC+0LbQsNC90YvQuSDQuNC70Lgg0YLQutCw0L3QtdCy0YvQuSIsImxpbmUiOiLQndCw0YfQvdC4INGBINC/0LXRgNCy0L7Qs9C+INGP0L3QstCw0YDRjy4iLCJxIjpbeyJ0Ijoi0J/Qu9Cw0L3RiyDQvdCwINCz0L7QtCIsImEiOlsi0LfQsNC/0LjRgdGL0LLQsNGOIiwi0LTQtdGA0LbRgyDQsiDQs9C+0LvQvtCy0LUiLCLQvdC40LrQsNC60LjRhSDQv9C70LDQvdC+0LIiXX0seyJ0Ijoi0JIg0LHQu9C+0LrQvdC+0YLQtSDQstCw0LbQvdC+IiwiYSI6WyLQvtCx0LvQvtC20LrQsCIsItCx0YPQvNCw0LPQsCIsItGH0YLQvtCx0Ysg0YXQvtGA0L7RiNC+INC+0YLQutGA0YvQstCw0LvRgdGPIl19LHsidCI6ItCi0LLQvtGPINGB0YPQvNC60LAiLCJhIjpbItC/0L7RgNGP0LTQvtC6Iiwi0YXQsNC+0YEiLCLQvdC1INGB0LzQvtGC0YDQuCDRgtGD0LTQsCJdfV19LHsiaWQiOjUsImdpZnQiOiLQo9GF0L7QtNC+0LLQsNGPINC60L7RgdC80LXRgtC40LrQsCIsImxpbmUiOiLQn9C+0LvRjNC30YPQudGB0Y8sINCwINC90LUg0LvRjtCx0YPQudGB0Y8uIiwicSI6W3sidCI6ItCS0LXRh9C10YDQvdGP0Y8g0YDRg9GC0LjQvdCwIiwiYSI6WyLQstC+0LTQsCDQuCDRgdC/0LDRgtGMIiwi0LrRgNC10LwiLCLQtNC+0LvQs9C+INC4INGC0YnQsNGC0LXQu9GM0L3QviJdfSx7InQiOiLQp9GC0L4g0LLQsNC20L3QtdC1IiwiYSI6WyLQu9C40YbQviIsItGA0YPQutC4Iiwi0LLRgdGRINGB0YDQsNC30YMiXX0seyJ0Ijoi0J/QvtC00LDRgNC+0Log0LTQvtC70LbQtdC9INCx0YvRgtGMIiwiYSI6WyLQv9C+0LvQtdC30L3Ri9C8Iiwi0LrRgNCw0YHQuNCy0YvQvCIsItC+0LHQvtC40LzQuCJdfV19LHsiaWQiOjYsImdpZnQiOiLQpdC+0YDQvtGI0LDRjyDQsdGA0LjRgtCy0LAiLCJsaW5lIjoi0JzRg9C20YHQutCw0Y8uINCi0Ysg0LfQvdCw0LvQsCwg0L3QsCDRh9GC0L4g0YjQu9CwLiIsInEiOlt7InQiOiLQkdGA0LjRgtCy0LAg0LIg0LTQvtC80LUg0YfRjNGPPyIsImEiOlsi0LzQvtGPIiwi0YLQstC+0Y8sINC90L4g0Y8g0LHQtdGA0YMiLCLRg9C20LUg0L3QtSDQv9C+0LzQvdGOIl19LHsidCI6ItCn0YLQviDQsdC10YHQuNGCINCyINCx0YDQuNGC0YzQtSIsImEiOlsi0YDQsNC30LTRgNCw0LbQtdC90LjQtSIsItGC0YPQv9GL0LUg0LvQtdC30LLQuNGPIiwi0LLRgdGRINCy0LzQtdGB0YLQtSJdfSx7InQiOiLQp9GC0L4g0LLQsNC20L3QtdC1IiwiYSI6WyLQs9C70LDQtNC60L4iLCLQsdGL0YHRgtGA0L4iLCLRh9GC0L7QsdGLINC90LUg0YDQtdC30LDQu9C+Il19XX0seyJpZCI6NywiZ2lmdCI6ItCR0YDQsNGB0LvQtdGCIiwibGluZSI6ItCf0YDQuNC80LXRgNGMLiIsInEiOlt7InQiOiLQp9GC0L4g0L3QvtGB0LjRiNGMINC90LUg0YHQvdC40LzQsNGPIiwiYSI6WyLRh9Cw0YHRiyIsItC60L7Qu9GM0YbQsCIsItC90LjRh9C10LPQviJdfSx7InQiOiLQnNC10YLQsNC70LsiLCJhIjpbItGB0LXRgNC10LHRgNC+Iiwi0LfQvtC70L7RgtC+Iiwi0LrQsNC60L7QuSDQtNCw0LTRg9GCIl19LHsidCI6ItCT0LTQtSDQuNGB0LrQsNGC0Ywg0L/QvtC00LDRgNC+0LoiLCJhIjpbItC90LAg0YDRg9C60LUiLCLQvdCwINGI0LXQtSIsItCyINC60L7RgNC+0LHQutC1Il19XX0seyJpZCI6OCwiZ2lmdCI6ItCf0L7RgNGC0LDRgtC40LLQvdGL0Lkg0LjRgNGA0LjQs9Cw0YLQvtGAIiwibGluZSI6ItCU0LvRjyDRgtGA0YPQtNC90L7QtNC+0YHRgtGD0L/QvdGL0YUg0LzQtdGB0YIuIiwicSI6W3sidCI6ItCX0YPQsdGLIOKAlCDRjdGC0L4iLCJhIjpbItGB0LLRj9GC0L7QtSIsItCx0L7Qu9GM0L3QsNGPINGC0LXQvNCwIiwi0L/QvtGB0YLQvtGP0L3QvdCw0Y8g0LjRgdGC0L7RgNC40Y8iXX0seyJ0Ijoi0J3QuNGC0Ywg0LjQu9C4INGR0YDRiNC40LoiLCJhIjpbItC90LjRgtGMIiwi0ZHRgNGI0LjQuiIsItGB0YLRi9C00L3QviDQv9GA0LjQt9C90LDRgtGM0YHRjyJdfSx7InQiOiLQp9GC0L4g0LTQsNCy0L3QviDQv9C+0YDQsCIsImEiOlsi0Log0LLRgNCw0YfRgyIsItC6INGB0YLQvtC80LDRgtC+0LvQvtCz0YMiLCLRh9GC0L4t0YLQviDQv9C+0YDRgtCw0YLQuNCy0L3QvtC1Il19XX0seyJpZCI6OSwiZ2lmdCI6ItCh0LXRgNGM0LPQuCIsImxpbmUiOiLQn9C+0YLQtdGA0Y/QtdGI0Ywg4oCUINGPINC/0YDQtdC00YPQv9GA0LXQttC00LDQuy4iLCJxIjpbeyJ0Ijoi0KPRiNC4IiwiYSI6WyLQv9GA0L7QutC+0LvQvtGC0YsiLCLQv9GA0L7QutC+0LvQvtGC0Ysg0LTQsNCy0L3QviIsItC/0L4g0L7QtNC90L7QuSJdfSx7InQiOiLQp9GC0L4g0L3QvtGB0LjRiNGMIiwiYSI6WyLQvNCw0LvQtdC90YzQutC+0LUiLCLQutGA0YPQv9C90L7QtSIsItGC0LXRgNGP0Y4g0LLRgdGRIl19LHsidCI6ItCf0LDRgNCwINC40LvQuCDQvtC00L3QsCIsImEiOlsi0L/QsNGA0LAiLCLQutCw0YTRhCIsItGB0Y7RgNC/0YDQuNC3Il19XX0seyJpZCI6MTAsImdpZnQiOiLQntC00L3QvtGA0LDQt9C60LAiLCJsaW5lIjoi0J3QtSDQv9C+0LvQtdC30L3Qvi4g0JfQsNGC0L4g0YfQtdGB0YLQvdC+LiIsInEiOlt7InQiOiLQn9C+0LvQtdC30L3Ri9C1INC/0YDQuNCy0YvRh9C60LgiLCJhIjpbItCx0YDQvtGB0LDRjiIsItCx0YDQvtGB0LDQu9CwIiwi0L3QtSDQvdCw0YfQuNC90LDQu9CwIl19LHsidCI6ItCn0YLQviDQstCw0LbQvdC+INCyINC/0L7QtNCw0YDQutC1IiwiYSI6WyLQv9C+0LvRjNC30LAiLCLQutGA0LDRgdC+0YLQsCIsItC90LXQvdCw0LTQvtC70LPQviJdfSx7InQiOiLQotGLINGB0LXQs9C+0LTQvdGPIiwiYSI6WyLQv9GA0LjQvNC10YDQvdCw0Y8iLCLQv9C+0YfRgtC4Iiwi0LTQsNCy0LDQuSDRg9C20LUiXX1dfSx7ImlkIjoxMSwiZ2lmdCI6ItCa0L7QstGA0LjQuiDQtNC70Y8g0L/QuNC70LDRgtC10YHQsCIsImxpbmUiOiLQoNCw0YHQutCw0YLRi9Cy0LDQuS4iLCJxIjpbeyJ0Ijoi0KHQv9C+0YDRgiIsImEiOlsi0LfQsNC7Iiwi0LTQvtC8Iiwi0L/QuNC70LDRgtC10YEiXX0seyJ0Ijoi0KfRgtC+INC80LXRiNCw0LXRgiDQtNC+0LzQsCIsImEiOlsi0L3QtdGCINC80LXRgdGC0LAiLCLRgdC60YPRh9C90L4iLCLQutC+0LLRgNC40Log0YHQutC+0LvRjNC30LjRgiJdfSx7InQiOiLQmtGD0LTQsCDQv9C+0LvQvtC20LjRiNGMIiwiYSI6WyLQvdCwINC/0L7QuyIsItCyINGI0LrQsNGEIiwi0L3QsCDQstC40LTQvdC+0LUg0LzQtdGB0YLQviJdfV19LHsiaWQiOjEyLCJnaWZ0Ijoi0JrQvtC70YzRhtC+IiwibGluZSI6ItCg0LDQt9C80LXRgCDRjyDQstGL0YfQuNGB0LvQuNC7LiIsInEiOlt7InQiOiLQo9C60YDQsNGI0LXQvdC40Y8iLCJhIjpbItC60LDQttC00YvQuSDQtNC10L3RjCIsItC/0L4g0L3QsNGB0YLRgNC+0LXQvdC40Y4iLCLRgtC+0LvRjNC60L4g0L/QviDQv9GA0LDQt9C00L3QuNC60LDQvCJdfSx7InQiOiLQn9Cw0LvRjNGG0YsiLCJhIjpbItGC0L7QvdC60LjQtSIsItGB0YDQtdC00L3QuNC1Iiwi0YHQsNC80LAg0L3QtSDQt9C90LDRjiJdfSx7InQiOiLQp9GC0L4g0LLQsNC20L3QtdC1IiwiYSI6WyLRh9GC0L7QsdGLINGB0LXQu9C+Iiwi0YfRgtC+0LHRiyDQsdC70LXRgdGC0LXQu9C+Iiwi0Lgg0YLQviDQuCDRgtC+Il19XX0seyJpZCI6MTMsImdpZnQiOiLQn9C+0LTQstC10YHQutCwINC90LAg0YjQtdGOIiwibGluZSI6ItCS0YvQs9GA0LDQstC40YDQvtCy0LDQvdC+LiDQndC1INGB0L7RgtGA0ZHRgtGB0Y8uIiwicSI6W3sidCI6ItCd0LAg0YjQtdC1IiwiYSI6WyLRhtC10L/QvtGH0LrQsCIsItC90LjRh9C10LPQviIsItC70Y7QsdC70Y4g0LTQu9C40L3QvdC+0LUiXX0seyJ0Ijoi0KfRgtC+INC00L7Qu9C20L3QviDQstC40YHQtdGC0YwiLCJhIjpbItCx0YPQutCy0LAiLCLQutCw0LzQtdC90YwiLCLRh9GC0L4t0YLQviDQvdCw0YjQtSJdfSx7InQiOiLQk9GA0LDQstC40YDQvtCy0LrQsCIsImEiOlsi0LTQsNGC0LAiLCLQuNC90LjRhtC40LDQu9GLIiwi0L/RgNC+0YHRgtC+Il19XX0seyJpZCI6MTQsImdpZnQiOiLQpNC+0YLQvtCw0L/Qv9Cw0YDQsNGCINC80L7QvNC10L3RgtCw0LvRjNC90L7QuSDQv9C10YfQsNGC0LgiLCJsaW5lIjoi0KHQvdGP0Lsg4oCUINC4INGD0LbQtSDQtNC10YDQttC40YjRjC4g0J/Qu9GR0L3QutCwINCy0L3Rg9GC0YDQuC4iLCJxIjpbeyJ0Ijoi0KfRgtC+INCx0LXRgNGR0YjRjCDQsiDQv9C+0LXQt9C00LrRgyIsImEiOlsi0YLQtdC70LXRhNC+0L0iLCLQvdC40YfQtdCz0L4iLCLRgdC90LjQvNCw0LvQsCDQsdGLINCy0YHRkSJdfSx7InQiOiLQpNC+0YLQviDQtNC+0LvQttC90L4g0LHRi9GC0YwiLCJhIjpbItCyINGC0LXQu9C10YTQvtC90LUiLCLQsiDQvtCx0LvQsNC60LUiLCLQsiDRgNGD0LrQsNGFIl19LHsidCI6ItCn0YLQviDQtNC10LvQsNC10YjRjCDRgSDRhNC+0YLQviIsImEiOlsi0LvQuNGB0YLQsNGOIiwi0YLQtdGA0Y/RjiIsItCy0LXRiNCw0Y4g0L3QsCDRgdGC0LXQvdGDIl19XX1dfQ==";
+
+  function decode(p){
+    var b = atob(p), a = new Uint8Array(b.length), i;
+    for (i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(a));
+  }
+
+  var DATA = decode(PAYLOAD);
+  var days = DATA.days;
+
+  var qp = new URLSearchParams(location.search).get("d");
+  var n = parseInt(qp || "1", 10);
+  var day = null;
+  for (var k = 0; k < days.length; k++) if (days[k].id === n) day = days[k];
+
+  var screen = document.getElementById("screen");
+  var mark = document.getElementById("mark");
+  var hearts = document.getElementById("hearts");
+  var HEART = "M12 20.7 3.9 12.6a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z";
+
+  function heartSVG(cls){
+    return '<svg viewBox="0 0 24 24" class="' + cls + '"><path d="' + HEART + '"/></svg>';
+  }
+
+  function setMark(){
+    if (!day) { mark.innerHTML = '<b>—</b> / 14'; return; }
+    mark.innerHTML = 'день <b>' + day.id + '</b> / 14';
+  }
+
+  function setHearts(total, done){
+    var out = "", i;
+    for (i = 0; i < total; i++)
+      out += '<span class="h' + (i < done ? ' on' : '') + '">' + heartSVG("") + '</span>';
+    hearts.innerHTML = out;
+  }
+
+  function render(html){
+    screen.innerHTML = '<div class="enter">' + html + '</div>';
+  }
+
+  if (!day){
+    setHearts(0, 0);
+    mark.innerHTML = '— / 14';
+    render(
+      '<p class="qtext">Такого дня нет</p>' +
+      '<p class="note">Дней всего четырнадцать, с 18 по 31 декабря.</p>'
+    );
+    return;
+  }
+
+  setMark();
+
+  var step = 0;
+
+  function intro(){
+    setHearts(day.q.length, 0);
+    render(
+      '<p class="intro-num">' + day.id + '</p>' +
+      '<p class="intro-sub">из четырнадцати</p>' +
+      '<button class="start" id="go">начать</button>'
+    );
+    document.getElementById("go").addEventListener("click", next);
+  }
+
+  function next(){
+    if (step >= day.q.length) return finish();
+    var q = day.q[step];
+    setHearts(day.q.length, step);
+    var opts = "", i;
+    for (i = 0; i < q.a.length; i++)
+      opts += '<button class="opt" data-i="' + i + '">' + q.a[i] + '</button>';
+    render(
+      '<p class="qtext">' + q.t + '</p>' +
+      '<div class="opts">' + opts + '</div>'
+    );
+    var btns = screen.querySelectorAll(".opt");
+    for (i = 0; i < btns.length; i++)
+      btns[i].addEventListener("click", function(){
+        step++;
+        if (step >= day.q.length) finish();
+        else next();
+      });
+  }
+
+  function finish(){
+    setHearts(day.q.length, day.q.length);
+    render(
+      '<div class="result">' +
+        heartSVG("heart") +
+        '<p class="label">сегодня тебя ждёт</p>' +
+        '<p class="gift">' + day.gift + '</p>' +
+        '<div class="rule"></div>' +
+        '<p class="line">' + day.line + '</p>' +
+      '</div>' +
+      '<p class="note">Смотри, что у меня <b>в руках</b>.</p>'
+    );
+  }
+
+  intro();
+})();
+</script>
+</body>
+</html>
